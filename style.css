@@ -1,0 +1,164 @@
+:root {
+  --bg1: #fdf8ff;
+  --bg2: #eaf1ff;
+  --primary: #8a7aff;  /* softer lilac */
+  --accent: #ff8dcf;   /* cotton-candy pink */
+  --lime: #b2ff59;
+  --yellow: #ffe066;
+  --orange: #ffb86b;
+  --teal: #5ce1e6;
+  --ink: #25293c;
+  --white: #ffffff;
+  --shadow: 0 10px 30px rgba(37, 41, 60, 0.18);
+}
+
+/* Theme variants */
+[data-theme="ocean"] {
+  --bg1: #f4fbff;
+  --bg2: #e6fbff;
+  --primary: #0fb3ff;
+  --accent: #5ce1e6;
+}
+[data-theme="sunny"] {
+  --bg1: #fffaf3;
+  --bg2: #fff2cf;
+  --primary: #ff9b2f;
+  --accent: #ffd166;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: "Comic Sans MS", "Segoe UI", system-ui, -apple-system, "Trebuchet MS", Verdana, sans-serif;
+  color: var(--ink);
+  background: radial-gradient(1200px 600px at 10% -10%, var(--bg2), transparent),
+              radial-gradient(900px 500px at 110% 10%, #fff3, transparent),
+              linear-gradient(180deg, var(--bg1), #ffffff);
+}
+
+.card {
+  max-width: 720px;
+  margin: 5vh auto;
+  background: var(--white);
+  border-radius: 24px;
+  padding: 28px 22px 20px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.toolbar {
+  position: absolute; top: 10px; right: 10px; display: flex; gap: 8px;
+}
+.icon-btn {
+  background: #ffffff;
+  border: 1px solid #e8e8ff;
+  color: var(--ink);
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+.icon-btn[aria-pressed="true"] { background: linear-gradient(90deg, var(--primary), var(--accent)); color: white; border-color: transparent; }
+
+h1 {
+  margin: 0 0 16px;
+  font-size: clamp(24px, 4vw, 34px);
+  letter-spacing: 0.2px;
+}
+.name { color: var(--primary); }
+
+/* Scratch card */
+.scratch-card { position: relative; width: min(720px, 92vw); margin: 18px auto; border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; background: #fff; }
+.reveal-content { padding: 16px 16px 26px; }
+#scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
+.scratch-hint { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); background: rgba(255,255,255,.9); color: #4b4f6a; padding: 6px 10px; border-radius: 999px; font-weight: 700; font-size: 13px; box-shadow: var(--shadow); }
+.reset { position: absolute; right: 10px; bottom: 10px; }
+
+.cta {
+  appearance: none; border: 0; outline: 0; cursor: pointer;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  color: white; font-weight: 700; letter-spacing: .3px;
+  padding: 14px 22px; border-radius: 12px; box-shadow: var(--shadow);
+  transition: transform .12s ease, box-shadow .12s ease, filter .2s;
+}
+.cta:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.cta:active { transform: translateY(0); box-shadow: 0 6px 18px rgba(37,41,60,.18); }
+
+/* End gift-box styles (replaced by scratch card) */
+
+.message { margin: 18px auto 6px; max-width: 560px; }
+.message .big { font-size: clamp(26px, 6vw, 42px); margin: 6px 0; color: var(--primary); }
+.message .mid { font-size: clamp(16px, 3.4vw, 22px); margin: 4px 0 8px; }
+.message .small { font-size: 16px; margin: 0 0 12px; }
+.stickers { font-size: 28px; display: flex; gap: 10px; justify-content: center; }
+
+.ar { font-family: "Segoe UI", system-ui, -apple-system, "Noto Naskh Arabic", "Geeza Pro", sans-serif; }
+
+.photo-frame {
+  margin: 14px auto 8px;
+  width: min(420px, 80%);
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, #fff, #fff5fb);
+  border: 10px solid #fff;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.photo-frame img {
+  width: 100%; height: 100%; object-fit: cover; display: none; /* hidden until loaded */
+}
+.photo-placeholder {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  color: #7b6cff; font-weight: 700; background: repeating-linear-gradient(45deg, #f7f7ff, #f7f7ff 14px, #fff 14px, #fff 28px);
+}
+
+.balloons, .confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+.hint { color: #5b5f7a; font-size: 13px; margin-top: 8px; opacity: .85; }
+
+/* Opened state no longer used (scratch reveals visually) */
+
+/* Balloons */
+.balloon {
+  position: absolute;
+  font-size: 28px;
+  animation: floatUp var(--dur, 6s) ease-in forwards;
+  filter: drop-shadow(0 6px 6px rgba(0,0,0,.08));
+}
+@keyframes floatUp {
+  0% { transform: translateY(40px) scale(.9); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-120vh) scale(1.05) rotate(-6deg); opacity: .9; }
+}
+
+/* Confetti */
+.confetti-piece {
+  position: absolute; width: 10px; height: 16px; border-radius: 2px;
+  animation: fall var(--fall, 2500ms) linear forwards, spin var(--spin, 900ms) ease-in-out infinite;
+  opacity: .95;
+}
+@keyframes fall {
+  0% { transform: translateY(-20px) translateX(0) rotate(0); }
+  100% { transform: translateY(110vh) translateX(var(--sx, 0)) rotate(480deg); }
+}
+@keyframes spin {
+  0%,100% { transform: rotateX(0) rotateY(0); }
+  50% { transform: rotateX(180deg) rotateY(180deg); }
+}
+
+/* Print styles: show message nicely, hide controls and background */
+@media print {
+  body { background: #fff; }
+  .toolbar, .hint, #balloons, #confetti, .present, .cta, #scratchCanvas, .scratch-hint, .reset { display: none !important; }
+  .card { box-shadow: none; margin: 0; max-width: 100%; border-radius: 0; }
+}
+
+/* Reduce motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .cta, .lid, .balloon, .confetti-piece { transition: none; animation: none !important; }
+}
